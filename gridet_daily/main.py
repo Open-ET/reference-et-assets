@@ -28,7 +28,7 @@ BUCKET_FOLDER = 'cimis/daily'
 PROJECT_NAME = 'openet'
 STORAGE_CLIENT = storage.Client(project=PROJECT_NAME)
 TODAY_DT = datetime.today()
-# TODAY_DT = datetime.now(timezone=timezone.utc)
+# TODAY_DT = datetime.now(tz=timezone.utc)
 VARIABLES = ['eto', 'etr']
 
 if 'FUNCTION_REGION' in os.environ:

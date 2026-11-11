@@ -3,7 +3,7 @@
 ### Deploying the cloud function
 
 ```
-gcloud functions deploy gridmet-reference-et-daily-v1 --project openet --no-gen2 --runtime python311 --region us-central1 --entry-point update --trigger-http --allow-unauthenticated --memory 512 --timeout 240 --service-account="openet-assets-queue@openet.iam.gserviceaccount.com" --max-instances 1 --set-env-vars FUNCTION_REGION=us-central1
+gcloud functions deploy gridmet-reference-et-daily-v1 --project openet --no-gen2 --runtime python312 --region us-central1 --entry-point update --trigger-http --allow-unauthenticated --memory 512 --timeout 240 --service-account="openet-assets-queue@openet.iam.gserviceaccount.com" --max-instances 1 --set-env-vars FUNCTION_REGION=us-central1
 ```
 
 ### Calling the cloud function

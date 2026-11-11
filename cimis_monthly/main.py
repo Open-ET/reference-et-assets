@@ -255,9 +255,9 @@ def cimis_monthly_dates(start_dt, end_dt, overwrite_flag=False):
     logging.debug(f'  {start_dt.strftime("%Y-%m-%d")}')
     logging.debug(f'  {end_dt.strftime("%Y-%m-%d")}')
 
-    task_id_re = re.compile('cimis_monthly_reference_et_(?P<date>\d{8})')
+    task_id_re = re.compile('cimis_monthly_reference_et_(?P<date>\\d{8})')
     # asset_id_re = re.compile(
-    #     ASSET_COLL_ID.split('projects/')[-1] + '/(?P<date>\d{6})$'
+    #     ASSET_COLL_ID.split('projects/')[-1] + '/(?P<date>\\d{6})$'
     # )
 
     # Figure out which asset dates need to be ingested

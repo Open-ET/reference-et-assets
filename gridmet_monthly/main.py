@@ -17,7 +17,7 @@ SOURCE_COLL_ID = 'projects/openet/assets/reference_et/conus/gridmet/daily/v1'
 START_MONTH_OFFSET = 3
 END_MONTH_OFFSET = 0
 # TODAY_DT = datetime.today()
-TODAY_DT = datetime.now(timezone=timezone.utc)
+TODAY_DT = datetime.now(tz=timezone.utc)
 
 if 'FUNCTION_REGION' in os.environ:
     # Logging is not working correctly in cloud functions for Python 3.8+
@@ -258,7 +258,7 @@ def gridmet_monthly_dates(start_dt, end_dt, overwrite_flag=False):
     logging.debug(f'  {start_dt.strftime("%Y-%m-%d")}')
     logging.debug(f'  {end_dt.strftime("%Y-%m-%d")}')
 
-    task_id_re = re.compile('gridmet_monthly_bias_corrected_reference_et_(?P<date>\d{8})')
+    task_id_re = re.compile('gridmet_monthly_bias_corrected_reference_et_(?P<date>\\d{8})')
 
     # Figure out which asset dates need to be ingested
     # Start with a list of dates to check

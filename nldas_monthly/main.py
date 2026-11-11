@@ -31,7 +31,7 @@ VERSION = 'v0'
 START_MONTH_OFFSET = 3
 END_MONTH_OFFSET = 0
 # TODAY_DT = datetime.today()
-TODAY_DT = datetime.now(timezone=timezone.utc)
+TODAY_DT = datetime.now(tz=timezone.utc)
 
 
 if 'FUNCTION_REGION' in os.environ:
