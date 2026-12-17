@@ -3,7 +3,7 @@
 ### Deploying the cloud function
 
 ```
-gcloud functions deploy gridmet-reference-et-monthly-v1 --project openet --no-gen2 --runtime python312 --region us-central1 --entry-point update --trigger-http --allow-unauthenticated --memory 512 --timeout 240 --service-account="openet-assets-queue@openet.iam.gserviceaccount.com" --max-instances 1 --set-env-vars FUNCTION_REGION=us-central1
+gcloud functions deploy gridmet-reference-et-monthly-v1 --project openet --no-gen2 --runtime python312 --region us-central1 --entry-point update --trigger-http --allow-unauthenticated --memory 1024 --timeout 240 --service-account="openet-assets-queue@openet.iam.gserviceaccount.com" --max-instances 1 --set-env-vars FUNCTION_REGION=us-central1
 ```
 
 ### Calling the cloud function
@@ -19,5 +19,5 @@ gcloud functions call gridmet-reference-et-monthly-v1 --project openet
 ### Scheduling the job
 
 ```
-gcloud scheduler jobs create http gridmet-reference-et-monthly-v1 --schedule "5 6 5,15,25 * *" --uri "https://us-central1-openet.cloudfunctions.net/gridmet-reference-et-monthly-v1" --description "Update Monthly Bias Corrected GRIDMET Reference ET" --http-method POST --time-zone "UTC" --project openet --location us-central1 --max-retry-attempts 3 --attempt-deadline 300s --min-backoff=20s
+gcloud scheduler jobs create http gridmet-reference-et-monthly-v1 --schedule "5 14 5,15,25 * *" --uri "https://us-central1-openet.cloudfunctions.net/gridmet-reference-et-monthly-v1" --description "Update Monthly Bias Corrected GRIDMET Reference ET" --http-method POST --time-zone "UTC" --project openet --location us-central1 --max-retry-attempts 3 --attempt-deadline 300s --min-backoff=20s
 ```
